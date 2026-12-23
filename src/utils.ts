@@ -205,7 +205,6 @@ export async function findAndPickFile(
   }
 
   if (options.exitIfNoFiles && fileUris.length === 0) {
-    vscode.window.showWarningMessage(options.noFilesErrorMessage)
     return undefined
   }
 
@@ -238,7 +237,7 @@ export const findFilesInWorkspace = async (folder: vscode.WorkspaceFolder, fileP
   )
 
   const filesArrays = await Promise.all(filesPromises)
-  const allFiles = Array.from(new Set(filesArrays.flat()))
+  const allFiles = Array.from(new Map(filesArrays.flat().map((uri) => [uri.toString(), uri])).values())
 
   return orderBy(allFiles, ['fsPath'], ['desc'])
 }
